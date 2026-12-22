@@ -185,9 +185,9 @@ Debug logging: **Settings → System → Logs**, set `custom_components.bemfa_we
 <a id="acknowledgements"></a>
 ## 🙏 Acknowledgements
 
-The original idea comes from [xuyajian198787/bemfa_wechat](https://github.com/xuyajian198787/bemfa_wechat) — thanks to the original author for the pioneering work.
+The idea for this integration comes from [xuyajian198787/bemfa_wechat](https://github.com/xuyajian198787/bemfa_wechat) — thanks to the original author for the pioneering work.
 
-The upstream repository has not been updated since late 2024 and has some limitations (e.g. only one entry gets a device when configuring multiple entries). This integration is a rewrite on top of that idea, starting at version 2.0.0; see the [release notes](https://github.com/MarcPolaris/Bemfa-WeChat/releases) for per-version changes.
+The upstream repository has not been followed up since 2024 and has some limitations — for example, when configuring multiple entries, only one entry shows a device. This integration is a rewrite on that basis.
 
 <a id="feedback"></a>
 ## 💬 Feedback

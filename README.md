@@ -187,7 +187,7 @@ data:
 
 本集成的思路来自 [xuyajian198787/bemfa_wechat](https://github.com/xuyajian198787/bemfa_wechat)，感谢原作者的开创性工作。
 
-原作者仓库自 2024 年底起未再更新，且存在一些限制（如配置多个条目时只有一个条目显示设备）。本集成在其基础上重写，版本自 2.0.0 起；各版本改动见 [Release 说明](https://github.com/MarcPolaris/Bemfa-WeChat/releases)。
+原作者仓库 2024 年起未再跟进，且存在一些限制，例如配置多个条目时只有一个条目会显示设备。本集成在其基础上重写。
 
 <a id="反馈与交流"></a>
 ## 💬 反馈与交流

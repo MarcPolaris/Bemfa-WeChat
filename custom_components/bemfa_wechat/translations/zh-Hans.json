@@ -1,17 +1,17 @@
 {
-  "title": "Bemfa 微信通知",
+  "title": "Bemfa WeChat",
   "config": {
     "step": {
       "user": {
-        "title": "添加 Bemfa 微信通知",
-        "description": "每个条目对应一个微信通知渠道，可添加多个账号密钥。",
+        "title": "添加 Bemfa WeChat 通知",
+        "description": "每个条目对应一个微信通知渠道，可添加多个条目，各条目可使用不同的密钥（uid）。",
         "data": {
           "uid": "巴法云用户密钥（uid）",
           "name": "备注名称（选填，用于区分不同微信）"
         }
       },
       "reconfigure": {
-        "title": "重新配置 Bemfa 微信通知",
+        "title": "重新配置 Bemfa WeChat 通知",
         "description": "修改巴法云用户密钥（uid）。渠道名称在添加条目时设置。",
         "data": {
           "uid": "巴法云用户密钥（uid）"
@@ -28,7 +28,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Bemfa 微信通知选项",
+        "title": "Bemfa WeChat 选项",
         "data": {
           "default_type": "默认通知类型",
           "default_group": "默认消息分组",

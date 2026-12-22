@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Add Bemfa WeChat notification",
-        "description": "Each entry is one WeChat notification channel. You can add multiple account keys.",
+        "description": "Each entry is one WeChat notification channel. You can add multiple entries, each with its own key (uid).",
         "data": {
           "uid": "Bemfa user key (uid)",
           "name": "Name (optional, to tell channels apart)"

@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "添加 Bemfa 微信通知",
-        "description": "每个条目对应一个微信通知渠道，可重复添加多个（也允许同一把密钥）。",
+        "description": "每个条目对应一个微信通知渠道，可添加多个账号密钥。",
         "data": {
           "uid": "巴法云用户密钥（uid）",
           "name": "备注名称（选填，用于区分不同微信）"
@@ -20,6 +20,9 @@
     },
     "error": {
       "invalid_uid": "密钥（uid）不能为空。"
+    },
+    "abort": {
+      "reconfigure_successful": "重新配置成功。"
     }
   },
   "options": {

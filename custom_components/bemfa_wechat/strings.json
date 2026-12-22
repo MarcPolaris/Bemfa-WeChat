@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Add Bemfa WeChat notification",
-        "description": "Each entry is one WeChat notification channel. You can add multiple entries (even with the same uid).",
+        "description": "Each entry is one WeChat notification channel. You can add multiple account keys.",
         "data": {
           "uid": "Bemfa user key (uid)",
           "name": "Name (optional, to tell channels apart)"
@@ -20,6 +20,9 @@
     },
     "error": {
       "invalid_uid": "The uid cannot be empty."
+    },
+    "abort": {
+      "reconfigure_successful": "Reconfiguration successful."
     }
   },
   "options": {

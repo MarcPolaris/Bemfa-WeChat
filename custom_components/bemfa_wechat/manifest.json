@@ -1,0 +1,12 @@
+{
+  "domain": "bemfa_wechat",
+  "name": "Bemfa WeChat",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://cloud.bemfa.com/docs/src/api_wechat.html",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "requirements": [],
+  "version": "2.0.0"
+}

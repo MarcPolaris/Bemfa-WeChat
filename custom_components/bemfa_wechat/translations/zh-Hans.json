@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "添加 Bemfa 微信通知",
+        "description": "每个条目对应一个微信通知渠道，可重复添加多个（也允许同一把密钥）。",
+        "data": {
+          "uid": "巴法云用户密钥（uid）",
+          "name": "备注名称（选填，用于区分不同微信）"
+        }
+      },
+      "reconfigure": {
+        "title": "重新配置 Bemfa 微信通知",
+        "description": "修改巴法云用户密钥（uid）或渠道名称，无需删除重建。",
+        "data": {
+          "uid": "巴法云用户密钥（uid）",
+          "name": "渠道名称"
+        }
+      }
+    },
+    "error": {
+      "invalid_uid": "密钥（uid）不能为空。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bemfa 微信通知选项",
+        "data": {
+          "default_type": "默认通知类型",
+          "default_group": "默认消息分组",
+          "default_device": "微信消息里默认显示的设备名"
+        }
+      }
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "发送微信消息",
+      "description": "通过巴法云向微信发送通知。",
+      "fields": {
+        "message": {
+          "name": "消息内容",
+          "description": "要发送的消息文本。"
+        },
+        "type": {
+          "name": "通知类型",
+          "description": "设备预警通知（wechatAlert）或设备提醒消息（wechatWarn）。"
+        },
+        "target": {
+          "name": "目标微信",
+          "description": "发到哪个微信条目。留空则发到第一个条目。"
+        },
+        "device_entity": {
+          "name": "消息来源实体",
+          "description": "选填。选择实体后自动把实体名称和当前状态拼进消息。"
+        },
+        "device": {
+          "name": "设备名称",
+          "description": "微信消息里显示的设备名。"
+        },
+        "group": {
+          "name": "消息分组",
+          "description": "巴法云侧的消息分组，默认 default。"
+        },
+        "url": {
+          "name": "跳转链接",
+          "description": "点击消息后打开的链接。"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "send_alert": {
+        "name": "发送设备预警通知"
+      },
+      "send_warn": {
+        "name": "发送设备提醒消息"
+      }
+    },
+    "notify": {
+      "_": {
+        "name": "微信通知"
+      }
+    },
+    "sensor": {
+      "last_send": {
+        "name": "最后发送结果"
+      }
+    }
+  }
+}

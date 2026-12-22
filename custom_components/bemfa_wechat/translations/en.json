@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Bemfa WeChat notification",
+        "description": "Each entry is one WeChat notification channel. You can add multiple entries (even with the same uid).",
+        "data": {
+          "uid": "Bemfa user key (uid)",
+          "name": "Name (optional, to tell channels apart)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Bemfa WeChat",
+        "description": "Change the Bemfa user key (uid) or the channel name.",
+        "data": {
+          "uid": "Bemfa user key (uid)",
+          "name": "Channel name"
+        }
+      }
+    },
+    "error": {
+      "invalid_uid": "The uid cannot be empty."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bemfa WeChat options",
+        "data": {
+          "default_type": "Default notification type",
+          "default_group": "Default message group",
+          "default_device": "Default device name shown in WeChat"
+        }
+      }
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Send WeChat message",
+      "description": "Send a notification to WeChat via Bemfa cloud.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Text to send."
+        },
+        "type": {
+          "name": "Notification type",
+          "description": "Device alert (wechatAlert) or device reminder (wechatWarn)."
+        },
+        "target": {
+          "name": "Target channel",
+          "description": "Which WeChat entry to send to. Leave empty to use the first entry."
+        },
+        "device_entity": {
+          "name": "Source entity",
+          "description": "Optionally prepend the entity's name and current state to the message."
+        },
+        "device": {
+          "name": "Device name",
+          "description": "Device name shown in the WeChat message."
+        },
+        "group": {
+          "name": "Message group",
+          "description": "Group messages on the Bemfa side. Defaults to 'default'."
+        },
+        "url": {
+          "name": "Jump URL",
+          "description": "URL opened when the message is tapped."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "send_alert": {
+        "name": "Send device alert"
+      },
+      "send_warn": {
+        "name": "Send device reminder"
+      }
+    },
+    "notify": {
+      "_": {
+        "name": "WeChat notification"
+      }
+    },
+    "sensor": {
+      "last_send": {
+        "name": "Last send result"
+      }
+    }
+  }
+}

@@ -23,3 +23,10 @@ TYPE_OPTIONS = [TYPE_ALERT, TYPE_WARN]
 CONF_DEFAULT_TYPE = "default_type"      # 默认通知类型
 CONF_DEFAULT_GROUP = "default_group"    # 默认消息分组
 CONF_DEFAULT_DEVICE = "default_device"  # 默认设备名
+
+
+def device_labels(language: str) -> tuple[str, str]:
+    """按 HA 界面语言返回（厂商, 型号）。注册表在每次重启时随代码刷新。"""
+    if language and language.lower().startswith("zh"):
+        return "巴法云", "微信推送"
+    return "Bemfa", "WeChat Push"

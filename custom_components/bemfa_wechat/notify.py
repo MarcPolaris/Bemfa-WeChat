@@ -18,6 +18,7 @@ from .const import (
     CONF_DEFAULT_TYPE,
     CONF_NAME,
     DOMAIN,
+    device_labels,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -41,11 +42,12 @@ class BemfaWeChatNotify(NotifyEntity):
         self._entry_id = entry.entry_id
         self._info = info
         self._attr_unique_id = f"{entry.entry_id}_notify"
+        mfr, model = device_labels(hass.config.language)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=info["name"],
-            manufacturer="巴法云 Bemfa",
-            model="微信推送",
+            manufacturer=mfr,
+            model=model,
         )
         self._attr_has_entity_name = True
 

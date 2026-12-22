@@ -10,7 +10,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from . import SIGNAL_SEND_RESULT
-from .const import DOMAIN
+from .const import DOMAIN, device_labels
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -35,11 +35,12 @@ class BemfaWeChatLastSendSensor(SensorEntity):
         self._entry_id = entry.entry_id
         self._attr_unique_id = f"{entry.entry_id}_last_send"
         self._attr_translation_key = "last_send"
+        mfr, model = device_labels(hass.config.language)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=info["name"],
-            manufacturer="巴法云 Bemfa",
-            model="微信推送",
+            manufacturer=mfr,
+            model=model,
         )
         self._attr_has_entity_name = True
         self._attr_extra_state_attributes = {}

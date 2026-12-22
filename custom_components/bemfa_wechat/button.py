@@ -12,6 +12,7 @@ from .const import (
     DOMAIN,
     TYPE_ALERT,
     TYPE_WARN,
+    device_labels,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -41,11 +42,12 @@ class BemfaWeChatButton(ButtonEntity):
         self._msg_type = msg_type
         self._account_name = account_name
         # 设备标识用 entry_id —— 每个条目一个独立设备，不再因 uid 相同而合并
+        mfr, model = device_labels(hass.config.language)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=account_name,
-            manufacturer="巴法云 Bemfa",
-            model="微信推送",
+            manufacturer=mfr,
+            model=model,
         )
         self._attr_has_entity_name = True
         # unique_id 用 entry_id + 类型 —— 不同条目、不同类型各自独立

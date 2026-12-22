@@ -47,18 +47,17 @@ class BemfaWeChatConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
     async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> FlowResult:
-        """Handle reconfiguration (change uid / name without re-adding)."""
+        """Handle reconfiguration: only the uid, name stays as set at add time."""
         entry = self.hass.config_entries.async_get_entry(self.context["entry_id"])
         assert entry is not None
         errors: dict[str, str] = {}
 
         if user_input is not None:
             uid = user_input[CONF_UID].strip()
-            name = user_input.get(CONF_NAME, "").strip() or entry.data.get(CONF_NAME, "")
             if uid:
                 return self.async_update_reload_and_abort(
                     entry,
-                    data={CONF_UID: uid, CONF_NAME: name},
+                    data={**entry.data, CONF_UID: uid},
                 )
             errors[CONF_UID] = "invalid_uid"
 
@@ -67,7 +66,6 @@ class BemfaWeChatConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             data_schema=vol.Schema(
                 {
                     vol.Required(CONF_UID, default=entry.data[CONF_UID]): str,
-                    vol.Required(CONF_NAME, default=entry.data.get(CONF_NAME, "")): str,
                 }
             ),
             errors=errors,

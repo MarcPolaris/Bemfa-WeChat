@@ -45,7 +45,7 @@ Three steps: **Add repository → Install integration → Add a WeChat channel**
 | 🔔 **Alert / Reminder notifications** | Maps to Bemfa's official "Device Alert" and "Device Reminder" interfaces. Send via buttons, notify entities, or the service. |
 | 💌 **notify entities** | Each entry creates a notify entity — just `action: notify.xxx` in automations, same usage as mobile notifications. |
 | 📊 **Send results visible** | Each entry has a "Last Send Result" sensor with status, notification type, message content and time. |
-| 🔄 **Change keys without deleting** | Use *Reconfigure* from the entry's three-dot menu to change uid or name — entities and history are preserved. |
+| 🔄 **Change keys without deleting** | Use *Reconfigure* from the entry's three-dot menu to change the uid — entities and history are preserved. |
 | 🧩 **Backwards compatible** | Legacy `device_entity` / `message` / `group` / `url` service parameters are unchanged; omitting `type` defaults to Alert, matching the old behavior. |
 | 🌍 **Multi-language** | Simplified Chinese and English, following the HA UI language. |
 
@@ -105,9 +105,9 @@ Three configuration surfaces, each with its own job:
 | :-- | :-- | :-- |
 | **Add integration** | Settings → Devices & Services → Add Integration → Bemfa WeChat | Enter **uid** (Bemfa key, required) and an optional **name** (recommended, e.g. "Home WeChat"). One entry per WeChat channel. |
 | **⚙️ Gear (Options)** | Gear icon on the integration card | Per-entry **defaults**: default notification type (Alert / Reminder), default group, default device name. notify entities and omitted service parameters use these. Does **not** change the key. |
-| **↻ Reconfigure** | Entry three-dot menu → Reconfigure | Change **uid** and **name** themselves — swap accounts or rename without deleting, entities and automations kept. |
+| **↻ Reconfigure** | Entry three-dot menu → Reconfigure | Changes the **uid** only — swap accounts or replace a reset key without deleting; entities and automations are preserved. The name is set when adding the entry and is intentionally not editable here. |
 
-**In short**: the gear controls "how to send by default", Reconfigure controls "the key and the name".
+**In short**: the gear controls "how to send by default", Reconfigure controls "the key".
 
 <a id="entity-list"></a>
 ## 📊 Entity List

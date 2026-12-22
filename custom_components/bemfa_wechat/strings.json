@@ -11,10 +11,9 @@
       },
       "reconfigure": {
         "title": "Reconfigure Bemfa WeChat",
-        "description": "Change the Bemfa user key (uid) or the channel name.",
+        "description": "Change the Bemfa user key (uid). The channel name is set when adding the entry.",
         "data": {
-          "uid": "Bemfa user key (uid)",
-          "name": "Channel name"
+          "uid": "Bemfa user key (uid)"
         }
       }
     },
@@ -27,13 +26,7 @@
       "init": {
         "title": "Bemfa WeChat options",
         "data": {
-          "default_type": {
-            "name": "Default notification type",
-            "options": {
-              "alert": "Device alert",
-              "warn": "Device reminder"
-            }
-          },
+          "default_type": "Default notification type",
           "default_group": "Default message group",
           "default_device": "Default device name shown in WeChat"
         }

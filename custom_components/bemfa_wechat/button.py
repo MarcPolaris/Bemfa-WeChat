@@ -44,9 +44,10 @@ class BemfaWeChatButton(ButtonEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=account_name,
-            manufacturer="Bemfa",
-            model="WeChat 通知",
+            manufacturer="巴法云 Bemfa",
+            model="微信推送",
         )
+        self._attr_has_entity_name = True
         # unique_id 用 entry_id + 类型 —— 不同条目、不同类型各自独立
         self._attr_unique_id = f"{entry.entry_id}_{msg_type}"
         # 名称走翻译文件（strings.json / translations）

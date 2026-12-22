@@ -15,7 +15,7 @@
 [![多微信-独立设备](https://img.shields.io/badge/多微信-条目独立不合并-7B68EE?style=flat-square)](#功能特点)
 [![中/EN](https://img.shields.io/badge/语言-简体中文%20%2F%20English-D29922?style=flat-square)](README.en.md)
 
-[快速开始](#快速开始) · [功能特点](#功能特点) · [工作原理](#工作原理) · [安装](#安装) · [集成选项](#集成选项) · [实体清单](#实体清单) · [自动化示例](#自动化示例) · [日志与排查](#日志与排查) · [反馈](#反馈与交流)
+[快速开始](#快速开始) · [功能特点](#功能特点) · [工作原理](#工作原理) · [安装](#安装) · [集成选项](#集成选项) · [实体清单](#实体清单) · [自动化示例](#自动化示例) · [日志与排查](#日志与排查) · [致谢与由来](#致谢与由来) · [反馈](#反馈与交流)
 
 **简体中文** | [English](README.en.md)
 
@@ -182,10 +182,17 @@ data:
 
 调试日志：**设置 → 系统 → 日志**，设置 `custom_components.bemfa_wechat` 为 `debug` 可看每次发送详情。
 
+<a id="致谢与由来"></a>
+## 🙏 致谢与由来
+
+本集成的思路来自 [xuyajian198787/bemfa_wechat](https://github.com/xuyajian198787/bemfa_wechat)，感谢原作者的开创性工作。
+
+原作者仓库自 2024 年底起未再更新，且存在一些限制（如配置多个条目时只有一个条目显示设备）。本集成在其基础上重写，版本自 2.0.0 起；各版本改动见 [Release 说明](https://github.com/MarcPolaris/Bemfa-WeChat/releases)。
+
 <a id="反馈与交流"></a>
 ## 💬 反馈与交流
 
-遇到问题或机型适配建议，欢迎[提 issue](https://github.com/MarcPolaris/Bemfa-WeChat/issues)。觉得好用点个 ⭐ 是对作者最大的支持。
+遇到问题或有功能建议，欢迎[提 issue](https://github.com/MarcPolaris/Bemfa-WeChat/issues)。觉得好用点个 ⭐ 是对作者最大的支持。
 
 ## 许可证
 

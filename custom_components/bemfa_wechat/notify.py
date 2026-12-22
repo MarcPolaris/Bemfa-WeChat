@@ -44,9 +44,10 @@ class BemfaWeChatNotify(NotifyEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=info["name"],
-            manufacturer="Bemfa",
-            model="WeChat 通知",
+            manufacturer="巴法云 Bemfa",
+            model="微信推送",
         )
+        self._attr_has_entity_name = True
 
     async def async_send_message(self, message: str, title: str | None = None) -> None:
         """Send the message to this entry's WeChat."""

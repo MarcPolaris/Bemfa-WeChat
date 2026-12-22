@@ -27,7 +27,13 @@
       "init": {
         "title": "Bemfa WeChat options",
         "data": {
-          "default_type": "Default notification type",
+          "default_type": {
+            "name": "Default notification type",
+            "options": {
+              "alert": "Device alert",
+              "warn": "Device reminder"
+            }
+          },
           "default_group": "Default message group",
           "default_device": "Default device name shown in WeChat"
         }

@@ -27,7 +27,13 @@
       "init": {
         "title": "Bemfa 微信通知选项",
         "data": {
-          "default_type": "默认通知类型",
+          "default_type": {
+            "name": "默认通知类型",
+            "options": {
+              "alert": "设备预警通知",
+              "warn": "设备提醒消息"
+            }
+          },
           "default_group": "默认消息分组",
           "default_device": "微信消息里默认显示的设备名"
         }

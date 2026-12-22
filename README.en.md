@@ -15,7 +15,7 @@ One entry per WeChat target · Alert & Reminder notifications · notify entities
 [![Multi-WeChat-Independent](https://img.shields.io/badge/Multi%20WeChat-Independent%20Devices-7B68EE?style=flat-square)](#features)
 [![中/EN](https://img.shields.io/badge/Language-简体中文%20%2F%20English-D29922?style=flat-square)](README.md)
 
-[Quick Start](#quick-start) · [Features](#features) · [How It Works](#how-it-works) · [Installation](#installation) · [Integration Options](#integration-options) · [Entity List](#entity-list) · [Automation Examples](#automation-examples) · [Troubleshooting](#troubleshooting) · [Feedback](#feedback)
+[Quick Start](#quick-start) · [Features](#features) · [How It Works](#how-it-works) · [Installation](#installation) · [Integration Options](#integration-options) · [Entity List](#entity-list) · [Automation Examples](#automation-examples) · [Troubleshooting](#troubleshooting) · [Acknowledgements](#acknowledgements) · [Feedback](#feedback)
 
 **English** | [简体中文](README.md)
 
@@ -181,6 +181,13 @@ Both arrive as "WeChat Service Notifications" account messages; the alert style 
 | Duplicated / out-of-order messages | Check whether an automation sends via both a notify entity and the service |
 
 Debug logging: **Settings → System → Logs**, set `custom_components.bemfa_wechat` to `debug` for per-send details.
+
+<a id="acknowledgements"></a>
+## 🙏 Acknowledgements
+
+The original idea comes from [xuyajian198787/bemfa_wechat](https://github.com/xuyajian198787/bemfa_wechat) — thanks to the original author for the pioneering work.
+
+The upstream repository has not been updated since late 2024 and has some limitations (e.g. only one entry gets a device when configuring multiple entries). This integration is a rewrite on top of that idea, starting at version 2.0.0; see the [release notes](https://github.com/MarcPolaris/Bemfa-WeChat/releases) for per-version changes.
 
 <a id="feedback"></a>
 ## 💬 Feedback

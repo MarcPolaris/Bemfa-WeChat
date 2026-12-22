@@ -6,6 +6,7 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.data_entry_flow import FlowResult
+from homeassistant.helpers.selector import SelectOptionDict, SelectSelector, SelectSelectorConfig
 
 from .const import (
     CONF_DEFAULT_DEVICE,
@@ -15,7 +16,7 @@ from .const import (
     CONF_UID,
     DOMAIN,
     TYPE_ALERT,
-    TYPE_OPTIONS,
+    TYPE_WARN,
 )
 
 
@@ -28,7 +29,7 @@ class BemfaWeChatConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Handle the initial setup step."""
         if user_input is not None:
             uid = user_input[CONF_UID].strip()
-            name = user_input.get(CONF_NAME, "").strip() or f"Bemfa微信-{uid[-4:]}"
+            name = user_input.get(CONF_NAME, "").strip() or f"微信-{uid[-4:]}"
             # 每个条目独立：不按 uid 去重，允许同一把 key 配多个条目
             return self.async_create_entry(
                 title=name,
@@ -95,17 +96,26 @@ class BemfaWeChatOptionsFlow(config_entries.OptionsFlow):
         opts = self.entry.options
         return self.async_show_form(
             step_id="init",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(
-                        CONF_DEFAULT_TYPE, default=opts.get(CONF_DEFAULT_TYPE, TYPE_ALERT)
-                    ): vol.In(TYPE_OPTIONS),
-                    vol.Optional(
-                        CONF_DEFAULT_GROUP, default=opts.get(CONF_DEFAULT_GROUP, "default")
-                    ): str,
-                    vol.Optional(
-                        CONF_DEFAULT_DEVICE, default=opts.get(CONF_DEFAULT_DEVICE, "")
-                    ): str,
-                }
-            ),
+                data_schema=vol.Schema(
+                    {
+                        # 用 SelectSelector + 中文 label：下拉里直接显示中文，
+                        # 翻译文件里的 options 可按界面语言覆盖
+                        vol.Required(
+                            CONF_DEFAULT_TYPE, default=opts.get(CONF_DEFAULT_TYPE, TYPE_ALERT)
+                        ): SelectSelector(
+                            SelectSelectorConfig(
+                                options=[
+                                    SelectOptionDict(value=TYPE_ALERT, label="设备预警通知"),
+                                    SelectOptionDict(value=TYPE_WARN, label="设备提醒消息"),
+                                ]
+                            )
+                        ),
+                        vol.Optional(
+                            CONF_DEFAULT_GROUP, default=opts.get(CONF_DEFAULT_GROUP, "default")
+                        ): str,
+                        vol.Optional(
+                            CONF_DEFAULT_DEVICE, default=opts.get(CONF_DEFAULT_DEVICE, "")
+                        ): str,
+                    }
+                ),
         )

@@ -38,9 +38,10 @@ class BemfaWeChatLastSendSensor(SensorEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=info["name"],
-            manufacturer="Bemfa",
-            model="WeChat 通知",
+            manufacturer="巴法云 Bemfa",
+            model="微信推送",
         )
+        self._attr_has_entity_name = True
         self._attr_extra_state_attributes = {}
         entry.async_on_unload(
             async_dispatcher_connect(
